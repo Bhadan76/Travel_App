@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'loginForm.dart';
 
 final List<Map<String, String>> _trendingPackages = [
   {
@@ -8,7 +9,7 @@ final List<Map<String, String>> _trendingPackages = [
     'duration': '3D / 2N',
     'rating': '4.8',
     'location': "Cox's Bazar",
-    'price': '৳5,500',
+    'price': '৳ 5,500',
   },
   {
     'name': 'Sundarbans Adventure Tour',
@@ -17,7 +18,7 @@ final List<Map<String, String>> _trendingPackages = [
     'duration': '4D / 3N',
     'rating': '4.6',
     'location': 'Khulna',
-    'price': '৳7,200',
+    'price': '৳ 7,200',
   },
   {
     'name': 'Sylhet Tea Garden Tour',
@@ -26,7 +27,7 @@ final List<Map<String, String>> _trendingPackages = [
     'duration': '2D / 1N',
     'rating': '4.7',
     'location': 'Sylhet',
-    'price': '৳3,800',
+    'price': '৳ 3,800',
   },
   {
     'name': 'Bandarban Hill Trek',
@@ -35,7 +36,7 @@ final List<Map<String, String>> _trendingPackages = [
     'duration': '3D / 2N',
     'rating': '4.5',
     'location': 'Bandarban',
-    'price': '৳6,000',
+    'price': '৳ 6,000',
   },
   {
     'name': 'Saint Martin Island Escape',
@@ -44,7 +45,7 @@ final List<Map<String, String>> _trendingPackages = [
     'duration': '5D / 4N',
     'rating': '4.9',
     'location': 'Teknaf',
-    'price': '৳9,500',
+    'price': '৳ 9,500',
   },
 ];
 
@@ -88,6 +89,13 @@ class home extends StatelessWidget {
               },
             ),
             ListTile(
+              leading: Icon(Icons.person),
+              title: Text("Packages"),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
               leading: Icon(Icons.settings),
               title: Text("Settings"),
               onTap: () {
@@ -96,9 +104,9 @@ class home extends StatelessWidget {
             ),
             ListTile(
               leading: Icon(Icons.logout),
-              title: Text("Logout"),
+              title: Text("Login/Registation"),
               onTap: () {
-                Navigator.pop(context);
+                Navigator.pushNamed(context, '/login');
               },
             ),
           ],
@@ -269,10 +277,7 @@ class home extends StatelessWidget {
                             child: Stack(
                               fit: StackFit.expand,
                               children: [
-                                Image.network(
-                                  pkg['image']!,
-                                  fit: BoxFit.cover,
-                                ),
+                                Image.network(pkg['image']!, fit: BoxFit.cover),
                                 // Gradient overlay
                                 Positioned(
                                   bottom: 0,
